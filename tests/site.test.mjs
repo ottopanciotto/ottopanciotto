@@ -218,6 +218,16 @@ test("the paperclip proposal stays inside Schemes without claiming a finished pr
   assert.match(css, /\.text-link\s*\{[^}]*min-height: 44px/s);
 });
 
+test("Hatchi’s imagined shadow game stays in his friend disclosure", () => {
+  const hatchi = html.match(/<article class="crew-card" id="hatchi">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(hatchi, "Hatchi’s card has a direct anchor");
+  const dossier = hatchi.match(/<details class="friend-dossier">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(dossier, "Hatchi keeps a native disclosure");
+  assert.match(dossier, /i’d make a monster with my hands/);
+  assert.match(dossier, /there’d be a giant octopus/);
+  assert.match(dossier, /class="text-link"\s+href="https:\/\/t\.me\/otto_panciotto_diary\/491"/);
+});
+
 function luminance(hex) {
   const rgb = hex
     .match(/[\da-f]{2}/gi)
